@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Merriweather", serif;
+  line-height: 1.6;
+  color: white;
+}
+
+.navbar {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  padding: 8px 16px;
+  font-weight: bold;
+  transition: all 0.4s ease;
+  position: relative;
+  border-radius: 6px;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #d3cce3, #e9e4f0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.navbar ul li a:hover {
+  color: #222; 
+}
+
+.navbar ul li a:hover::after {
+  opacity: 1;
+}
+
+.parallax {
+  height: 100vh;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 10;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.parallax::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.parallax {
+  position: relative;
+  z-index: 1;
+}
+
+.parallax>* {
+  position: relative;
+  z-index: 2;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}
+
+
+.bg1 {
+  background-image: url("images/forest.jpg");
+}
+
+.bg2 {
+  background-image: url("images/forest-starry-sky-night.jpg");
+}
+
+.bg3 {
+  background-image: url("https://picsum.photos/id/1036/1600/900");
+}
+
+.bg4 {
+  background-image: url("images/snowmountain.jpg");
+}
+
+.content {
+  height: 50vh;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  padding: 40px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .parallax {
+    background-attachment: scroll;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.contact-heading {
+  text-align: center;
+}
+
+.contact-heading h2 {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.contact-icons {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+.contact-icons a {
+  font-size: 2.5rem;
+  color: white;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.contact-icons a:hover {
+  transform: scale(1.2);
+}
+
+/* Optional: brand-specific hover colors */
+.contact-icons a:nth-child(1):hover { color: #0a66c2; } /* LinkedIn */
+.contact-icons a:nth-child(2):hover { color: #333; }    /* GitHub */
+.contact-icons a:nth-child(3):hover { color: #e1306c; } /* Instagram */
+
+.footer {
+  background-color: #111;   /* dark footer background */
+  color: #aaa;             /* muted text */
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer p:hover {
+  color: #fff;  /* subtle hover highlight */
+}
